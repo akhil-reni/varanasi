@@ -1,0 +1,29 @@
+# built or downloaded; see README "What is not in this repo"
+/scenes/
+/out/
+/cache/
+/cache3/
+/assets/
+/social/out/
+/v3/film_opening/
+/v3/film_tail/
+/v3/film_valley/
+/tools/sculta/
+/tools/.slot*
+/tools/.tickets/
+*.blend
+*.blend1
+*.pc2
+*.glb
+*.mov
+*.mp4
+*.wav
+/lib/*.npz
+!/lib/ram_charge.npz
+__pycache__/
+.DS_Store
+# never commit keys
+*.pem
+*.key
+*.env
+/v3/late/*/cache

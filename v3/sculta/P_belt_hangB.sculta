@@ -1,0 +1,11 @@
+# leaf pendant on a bead string
+_b1 = bead(0.020)
+inst(_b1, at=[(0, 0, -0.02 - 0.04 * i) for i in range(9)])
+_b2 = gm(sphere(0.030, segs=12, rings=8))
+inst(_b2, at=[(0, 0, -0.10), (0, 0, -0.26)])
+gold_disc = gd(rosette(0.065, 8, 0.03, 0.0, m=6) | move(0, 0, -0.42))
+gold_disc2 = gd(rosette(0.065, 8, 0.03, 0.0, m=6) | rot(0, 0, 180) | move(0, 0, -0.42))
+gold_leaf = gd(fpetal(0.0, 0.28, 0.095, 0.035, k=0.02) | rot(0, 180, 0) | move(0, 0, -0.46))
+bronze_leaf2 = bz(fpetal(0.0, 0.18, 0.055, 0.03) | rot(0, 180, 0) | move(0, -0.03, -0.48))
+_b3 = bead(0.018)
+inst(_b3, at=[(0, 0, -0.755), (0, 0, -0.79), (0, 0, -0.82)])

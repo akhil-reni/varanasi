@@ -1,0 +1,30 @@
+# shared ornament macros: everything is defined on a cylinder (angle a, radius r, height z), front = -Y
+def cx(a, r) = r * sin(a)
+def cy(a, r) = -r * cos(a)
+# lotus petal hugging a cylinder: base at z0, length L (sign = direction), half width w (radians), relief h, lift k = tip curls outward
+def petal(R, z0, L, w, h, k=0.0, t=0.03) = sheet([[(r * sin(a), -r * cos(a), z0 + L * u) for s in range(-6, 7) for a in [w * W * s / 6] for r in [R + k * u ** 3 + h * H * (1 - (s / 6) ** 8) * (0.62 + 0.38 * cos(pi * s / 3))]] for u in [i / 9 for i in range(0, 10)] for W in [max(0.03, (0.55 + 1.6 * u * (1 - u)) * (1 - u ** 2.6))] for H in [0.45 + 0.55 * sin(pi * (0.1 + 0.8 * u))]], t=t)
+# petal lying in the front plane (XZ, facing -Y), for rosettes: starts at radius r0
+def fpetal(r0, L, w, h, k=0.0, t=0.03, y=0.0) = sheet([[(w * W * s / 6, y - k * u ** 3 - h * H * (1 - (s / 6) ** 8) * (0.62 + 0.38 * cos(pi * s / 3)), r0 + L * u) for s in range(-6, 7)] for u in [i / 9 for i in range(0, 10)] for W in [max(0.03, (0.55 + 1.6 * u * (1 - u)) * (1 - u ** 2.6))] for H in [0.45 + 0.55 * sin(pi * (0.1 + 0.8 * u))]], t=t)
+def turn(n, o=0.0) = [(0, 0, 360 * (i + o) / n) for i in range(n)]
+def zero(n) = [(0, 0, 0) for i in range(n)]
+def turny(n, o=0.0) = [(0, 360 * (i + o) / n, 0) for i in range(n)]
+def ring(R, n, z=0.0, o=0.0) = [(cx(2 * pi * (i + o) / n, R), cy(2 * pi * (i + o) / n, R), z) for i in range(n)]
+def fring(R, n, y=0.0, o=0.0) = [(R * sin(2 * pi * (i + o) / n), y, R * cos(2 * pi * (i + o) / n)) for i in range(n)]
+# spiral tendril on the cylinder starting at (a0,z0), turning k, final radius small
+def curl(R, a0, z0, s0, turns, sg, r) = tube([(cx(a0 + sg * s0 * (1 - i / 32) * cos(2 * pi * turns * i / 22) / R, R), cy(a0 + sg * s0 * (1 - i / 32) * cos(2 * pi * turns * i / 22) / R, R), z0 + s0 * (1 - i / 32) * sin(2 * pi * turns * i / 22)) for i in range(23)], r=r)
+# petal on a cone: runs from (R,z0) by (dr,dz); relief along the outward normal
+def cpetal(R, z0, dr, dz, w, h, t=0.03) = sheet([[(r * sin(a), -r * cos(a), z0 + dz * u + g * dr / l) for s in range(-6, 7) for a in [w * W * s / 6] for g in [h * H * (1 - (s / 6) ** 8) * (0.62 + 0.38 * cos(pi * s / 3))] for r in [R + dr * u - g * dz / l]] for l in [sqrt(dr * dr + dz * dz)] for u in [i / 9 for i in range(0, 10)] for W in [max(0.03, (0.55 + 1.6 * u * (1 - u)) * (1 - u ** 2.6))] for H in [0.45 + 0.55 * sin(pi * (0.1 + 0.8 * u))]], t=t)
+# round lotus boss as one height field: n petals, radius R, height h, hugging a cylinder of radius C, front surface at y=-Y
+def rosette(R, n, h, Y, C=99.0, m=6, t=0.03) = sheet([[(x, x * x / (2 * C) - Y - h * (0.35 + 0.65 * sin(pi * (0.12 + 0.88 * q))) * (0.45 + 0.55 * c) * (1 - q ** 7), Q * q * cos(a)) for a in [-2 * pi * j / (n * m) for j in range(0, n * m)] for c in [abs(cos(n * a / 2)) ** 0.7] for Q in [R * (0.88 + 0.12 * c)] for x in [Q * q * sin(a)]] for q in [i / 8 for i in range(1, 9)]], t=t, closed=true)
+def band(r0, r1, z0, z1, e=0.02, segs=96) = revolve([(r0, z0), (r1 - e, z0), (r1, z0 + e), (r1, z1 - e), (r1 - e, z1), (r0, z1), (r0, z0)], segs=segs)
+def roll(R, r, z, segs=96) = torus(R, r, segs=segs, rings=10) | move(0, 0, z)
+def gd(p) = mat(p, "gold", color=(0.85, 0.62, 0.25), metallic=0.9, roughness=0.3)
+def bz(p) = mat(p, "bronze", color=(0.45, 0.30, 0.12), metallic=0.9, roughness=0.4)
+def gm(p) = mat(p, "gem", color=(0.05, 0.35, 0.22), metallic=0.0, roughness=0.1)
+def bead(r) = gd(sphere(r, segs=10, rings=7))
+def twist(r) = gd(sphere(r, segs=10, rings=8) | scale(1.45, 1, 0.8) | rot(0, 38, 0))
+def arcp(R, z, a0, a1, n) = [(R * sin(a0 + (a1 - a0) * i / (n - 1)), -R * cos(a0 + (a1 - a0) * i / (n - 1)), z) for i in range(n)]
+def wd(p) = mat(p, "wood", color=(0.22, 0.12, 0.05), metallic=0.0, roughness=0.6)
+def lt(p) = mat(p, "leather", color=(0.10, 0.05, 0.025), metallic=0.0, roughness=0.6)
+def st(p) = mat(p, "steel", color=(0.50, 0.50, 0.50), metallic=0.95, roughness=0.3)
+def cl(p) = mat(p, "cloth", color=(0.35, 0.05, 0.02), metallic=0.0, roughness=0.9)
